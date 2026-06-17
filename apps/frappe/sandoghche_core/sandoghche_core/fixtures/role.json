@@ -1,0 +1,66 @@
+[
+ {
+  "doctype": "Role",
+  "name": "Compliance Officer",
+  "role_name": "Compliance Officer",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "KYC Reviewer",
+  "role_name": "KYC Reviewer",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "Treasury Officer",
+  "role_name": "Treasury Officer",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "Finance Approver",
+  "role_name": "Finance Approver",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "Pricing Operator",
+  "role_name": "Pricing Operator",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "Support Agent",
+  "role_name": "Support Agent",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "Operations Viewer",
+  "role_name": "Operations Viewer",
+  "desk_access": 1,
+  "is_custom": 1,
+  "disabled": 0
+ },
+ {
+  "doctype": "Role",
+  "name": "Service Account",
+  "role_name": "Service Account",
+  "desk_access": 0,
+  "is_custom": 1,
+  "disabled": 0
+ }
+]

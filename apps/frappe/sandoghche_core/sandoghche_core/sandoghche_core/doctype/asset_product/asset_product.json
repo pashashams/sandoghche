@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "asset_code",
+  "display_name",
+  "asset_class",
+  "quote_unit",
+  "base_unit",
+  "base_unit_scale",
+  "display_unit",
+  "display_unit_scale",
+  "purity",
+  "is_tradable",
+  "is_custodial",
+  "min_order_base",
+  "max_order_base",
+  "price_source",
+  "premium_model",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "asset_code",
+   "fieldtype": "Data",
+   "label": "Asset Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1,
+   "description": "PK, UPPER_SNAKE, read-only after create (RRF-13)."
+  },
+  {
+   "fieldname": "display_name",
+   "fieldtype": "Data",
+   "label": "Display Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "asset_class",
+   "fieldtype": "Select",
+   "label": "Asset Class",
+   "options": "PRECIOUS_METAL"
+  },
+  {
+   "fieldname": "quote_unit",
+   "fieldtype": "Data",
+   "label": "Quote Unit"
+  },
+  {
+   "fieldname": "base_unit",
+   "fieldtype": "Data",
+   "label": "Base Unit"
+  },
+  {
+   "fieldname": "base_unit_scale",
+   "fieldtype": "Int",
+   "label": "Base Unit Scale"
+  },
+  {
+   "fieldname": "display_unit",
+   "fieldtype": "Data",
+   "label": "Display Unit"
+  },
+  {
+   "fieldname": "display_unit_scale",
+   "fieldtype": "Int",
+   "label": "Display Unit Scale"
+  },
+  {
+   "fieldname": "purity",
+   "fieldtype": "Int",
+   "label": "Purity",
+   "description": "Presentation/pricing only; core never depends on it."
+  },
+  {
+   "fieldname": "is_tradable",
+   "fieldtype": "Check",
+   "label": "Is Tradable"
+  },
+  {
+   "fieldname": "is_custodial",
+   "fieldtype": "Check",
+   "label": "Is Custodial"
+  },
+  {
+   "fieldname": "min_order_base",
+   "fieldtype": "Long Int",
+   "label": "Min Order Base"
+  },
+  {
+   "fieldname": "max_order_base",
+   "fieldtype": "Long Int",
+   "label": "Max Order Base"
+  },
+  {
+   "fieldname": "price_source",
+   "fieldtype": "Data",
+   "label": "Price Source"
+  },
+  {
+   "fieldname": "premium_model",
+   "fieldtype": "JSON",
+   "label": "Premium Model",
+   "description": "null in MVP."
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "Asset Product",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Pricing Operator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Operations Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:asset_code",
+ "naming_rule": "By fieldname"
+}

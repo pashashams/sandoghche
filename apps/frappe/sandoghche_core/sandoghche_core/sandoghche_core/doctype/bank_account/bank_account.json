@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "account_holder_name",
+  "iban",
+  "card_number",
+  "bank_name",
+  "status",
+  "verification_idempotency_key",
+  "verified_on",
+  "is_default"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer Profile",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "account_holder_name",
+   "fieldtype": "Data",
+   "label": "Account Holder Name"
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "label": "Iban",
+   "in_list_view": 1,
+   "description": "BANK:{customer}:{iban} key basis (Foundation E)."
+  },
+  {
+   "fieldname": "card_number",
+   "fieldtype": "Data",
+   "label": "Card Number",
+   "description": "Masked at presentation layer."
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "PENDING\nVERIFIED\nREJECTED\nSUSPENDED",
+   "default": "PENDING",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "verification_idempotency_key",
+   "fieldtype": "Data",
+   "label": "Verification Idempotency Key",
+   "unique": 1,
+   "length": 140,
+   "description": "BANK_VERIFY:{bank_account} (Foundation E)."
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Datetime",
+   "label": "Verified On"
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Is Default"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "Bank Account",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Service Account",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "KYC Reviewer",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Compliance Officer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "BANK-.#####",
+ "naming_rule": "Expression (old style)"
+}

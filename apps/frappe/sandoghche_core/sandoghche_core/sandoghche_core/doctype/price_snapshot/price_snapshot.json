@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "asset_code",
+  "side",
+  "price_per_gram_rial",
+  "mid_price_per_gram_rial",
+  "spread_bps_applied",
+  "markup_flat_applied",
+  "source_price_tick",
+  "fee_bps_applied",
+  "fee_flat_applied",
+  "lock_token",
+  "status",
+  "trade_order",
+  "locked_at",
+  "expires_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "asset_code",
+   "fieldtype": "Link",
+   "label": "Asset Code",
+   "options": "Asset Product",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "side",
+   "fieldtype": "Select",
+   "label": "Side",
+   "options": "BUY\nSELL",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "price_per_gram_rial",
+   "fieldtype": "Long Int",
+   "label": "Price Per Gram Rial",
+   "reqd": 1,
+   "description": "I-10: settlement reads ONLY this field."
+  },
+  {
+   "fieldname": "mid_price_per_gram_rial",
+   "fieldtype": "Long Int",
+   "label": "Mid Price Per Gram Rial",
+   "description": "Provenance."
+  },
+  {
+   "fieldname": "spread_bps_applied",
+   "fieldtype": "Int",
+   "label": "Spread Bps Applied"
+  },
+  {
+   "fieldname": "markup_flat_applied",
+   "fieldtype": "Long Int",
+   "label": "Markup Flat Applied"
+  },
+  {
+   "fieldname": "source_price_tick",
+   "fieldtype": "Link",
+   "label": "Source Price Tick",
+   "options": "Price Tick"
+  },
+  {
+   "fieldname": "fee_bps_applied",
+   "fieldtype": "Int",
+   "label": "Fee Bps Applied"
+  },
+  {
+   "fieldname": "fee_flat_applied",
+   "fieldtype": "Long Int",
+   "label": "Fee Flat Applied"
+  },
+  {
+   "fieldname": "lock_token",
+   "fieldtype": "Data",
+   "label": "Lock Token",
+   "unique": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "LOCKED\nCONSUMED\nEXPIRED",
+   "default": "LOCKED",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "trade_order",
+   "fieldtype": "Link",
+   "label": "Trade Order",
+   "options": "Trade Order",
+   "unique": 1,
+   "description": "RRF-26: unique -> 1:1 snapshot:order; LOCKED->CONSUMED under mutex (P2)."
+  },
+  {
+   "fieldname": "locked_at",
+   "fieldtype": "Datetime",
+   "label": "Locked At"
+  },
+  {
+   "fieldname": "expires_at",
+   "fieldtype": "Datetime",
+   "label": "Expires At"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "Price Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Service Account",
+   "read": 1,
+   "write": 0,
+   "create": 1,
+   "submit": 1,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Pricing Operator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Operations Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "PSN-.YYYY.-.######",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1
+}

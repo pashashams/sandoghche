@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "event_type",
+  "actor",
+  "customer",
+  "reference_doctype",
+  "reference_name",
+  "payload",
+  "ip_address",
+  "event_datetime"
+ ],
+ "fields": [
+  {
+   "fieldname": "event_type",
+   "fieldtype": "Data",
+   "label": "Event Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "e.g. PRICE_PARAM_CHANGE, CONFIG_CHANGE, TRADING_HALT_SET.",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "actor",
+   "fieldtype": "Data",
+   "label": "Actor",
+   "in_list_view": 1,
+   "description": "frappe.session.user or service actor."
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer Profile"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Data",
+   "label": "Reference Doctype"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Reference Name"
+  },
+  {
+   "fieldname": "payload",
+   "fieldtype": "JSON",
+   "label": "Payload",
+   "description": "Snapshot of the change (I-15)."
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "Ip Address"
+  },
+  {
+   "fieldname": "event_datetime",
+   "fieldtype": "Datetime",
+   "label": "Event Datetime",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "Audit Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Service Account",
+   "read": 1,
+   "write": 0,
+   "create": 1,
+   "submit": 1,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Compliance Officer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Finance Approver",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "AUD-.YYYY.-.#######",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1
+}

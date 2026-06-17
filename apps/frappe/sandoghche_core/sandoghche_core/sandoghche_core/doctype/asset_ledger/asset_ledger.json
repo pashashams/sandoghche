@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "account",
+  "asset_code",
+  "signed_amount",
+  "entry_type",
+  "reference_doctype",
+  "reference_name",
+  "idempotency_key",
+  "reversal_of",
+  "balance_after",
+  "posting_datetime"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer Profile",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "Asset Account",
+   "reqd": 1,
+   "description": "Intentional type difference vs Fiat Ledger (Foundation D): Asset uses Link->Asset Account."
+  },
+  {
+   "fieldname": "asset_code",
+   "fieldtype": "Link",
+   "label": "Asset Code",
+   "options": "Asset Product",
+   "reqd": 1,
+   "search_index": 1,
+   "description": "I-11: single-asset per entry; Asset ledger is never RIAL."
+  },
+  {
+   "fieldname": "signed_amount",
+   "fieldtype": "Long Int",
+   "label": "Signed Amount",
+   "reqd": 1,
+   "description": "+credit / -debit. Integer base unit (micro-gram); never float."
+  },
+  {
+   "fieldname": "entry_type",
+   "fieldtype": "Select",
+   "label": "Entry Type",
+   "options": "TRADE_BUY_CREDIT\nTRADE_SELL_DEBIT\nREVERSAL\nADJUSTMENT",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Data",
+   "label": "Reference Doctype",
+   "description": "I-5: generating document."
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Reference Name"
+  },
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "label": "Idempotency Key",
+   "reqd": 1,
+   "unique": 1,
+   "length": 140,
+   "description": "I-7: DB-unique (RRF-12)."
+  },
+  {
+   "fieldname": "reversal_of",
+   "fieldtype": "Link",
+   "label": "Reversal Of",
+   "options": "Asset Ledger",
+   "description": "I-9."
+  },
+  {
+   "fieldname": "balance_after",
+   "fieldtype": "Long Int",
+   "label": "Balance After",
+   "read_only": 1,
+   "description": "I-3: cache only, under mutex."
+  },
+  {
+   "fieldname": "posting_datetime",
+   "fieldtype": "Datetime",
+   "label": "Posting Datetime"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "Asset Ledger",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Service Account",
+   "read": 1,
+   "write": 0,
+   "create": 1,
+   "submit": 1,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Treasury Officer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Compliance Officer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Operations Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "is_submittable": 1
+}

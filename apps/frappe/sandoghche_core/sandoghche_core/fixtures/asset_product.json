@@ -1,0 +1,22 @@
+[
+ {
+  "doctype": "Asset Product",
+  "name": "GOLD18",
+  "asset_code": "GOLD18",
+  "display_name": "طلای ۱۸ عیار آب‌شده",
+  "asset_class": "PRECIOUS_METAL",
+  "quote_unit": "GRAM",
+  "base_unit": "MICROGRAM",
+  "base_unit_scale": 1000000,
+  "display_unit": "MILLIGRAM",
+  "display_unit_scale": 1000,
+  "purity": 750,
+  "is_tradable": 1,
+  "is_custodial": 1,
+  "min_order_base": 100000,
+  "max_order_base": 500000000,
+  "price_source": "REF_GOLD_FEED",
+  "premium_model": null,
+  "is_active": 1
+ }
+]

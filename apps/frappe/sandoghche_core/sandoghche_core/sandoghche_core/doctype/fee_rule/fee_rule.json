@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fee_code",
+  "asset_code",
+  "side",
+  "fee_model",
+  "fee_bps",
+  "fee_flat_rial",
+  "min_fee_rial",
+  "max_fee_rial",
+  "fee_basis",
+  "rounding",
+  "valid_from",
+  "valid_to",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "fee_code",
+   "fieldtype": "Data",
+   "label": "Fee Code",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "asset_code",
+   "fieldtype": "Link",
+   "label": "Asset Code",
+   "options": "Asset Product"
+  },
+  {
+   "fieldname": "side",
+   "fieldtype": "Select",
+   "label": "Side",
+   "options": "BUY\nSELL\nBOTH"
+  },
+  {
+   "fieldname": "fee_model",
+   "fieldtype": "Select",
+   "label": "Fee Model",
+   "options": "PERCENT\nFLAT\nTIERED"
+  },
+  {
+   "fieldname": "fee_bps",
+   "fieldtype": "Int",
+   "label": "Fee Bps"
+  },
+  {
+   "fieldname": "fee_flat_rial",
+   "fieldtype": "Long Int",
+   "label": "Fee Flat Rial"
+  },
+  {
+   "fieldname": "min_fee_rial",
+   "fieldtype": "Long Int",
+   "label": "Min Fee Rial"
+  },
+  {
+   "fieldname": "max_fee_rial",
+   "fieldtype": "Long Int",
+   "label": "Max Fee Rial"
+  },
+  {
+   "fieldname": "fee_basis",
+   "fieldtype": "Select",
+   "label": "Fee Basis",
+   "options": "FEE_IN\nFEE_ON_TOP"
+  },
+  {
+   "fieldname": "rounding",
+   "fieldtype": "Data",
+   "label": "Rounding",
+   "read_only": 1,
+   "default": "ROUND_HALF_UP",
+   "description": "Fixed (Foundation C, I-14)."
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Datetime",
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Datetime",
+   "label": "Valid To"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "Fee Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Finance Approver",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Pricing Operator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "FEE-.#####",
+ "naming_rule": "Expression (old style)"
+}

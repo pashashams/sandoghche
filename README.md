@@ -1,6 +1,6 @@
 # صندوقچه — Project Documentation
 
-> **این مخزن فقط مستندات است (documentation-only).** هیچ کد بک‌اند/فرانت‌اند، اسکلت Frappe/Next.js، Docker، یا تغییر دیتابیس در آن نیست و نباید باشد تا زمانی که gateهای آمادگی پیاده‌سازی (planning/003) تأیید شوند.
+> **وضعیت: P1 — پایه‌ی schema (Frappe).** Gate A (`ARCH_SIGNED_OFF`) امضا شده (planning/004) و کار P1 فقط به‌صورت **schema-only** آغاز شده است: `apps/frappe/sandoghche_core` شامل DocType schemaها، naming، linkها، permissionها، نقش‌های canonical و fixtureِ GOLD18 است. **هیچ منطق مالی، ledger posting، wallet/trade/payment/withdrawal، DB trigger، یا API endpoint وجود ندارد** و نباید تا فازهای بعدی (planning/000) ساخته شود. هیچ frontend/Next.js، Docker/deploy یا تغییر production هنوز مجاز نیست.
 
 «صندوقچه» یک پلتفرم خرید/فروش/نگهداری دارایی‌های پشتوانه‌دار (شروع با طلای آب‌شده `GOLD18`) است. معماری **ledger-first، ممیزی‌پذیر و asset-agnostic**. مدل اولیه مشابه Milli Gold اما نه یک کپی ظاهری.
 
@@ -42,7 +42,10 @@
 ### adr/
 ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Records).
 
+### apps/frappe/sandoghche_core/ (P1 — schema foundation)
+اپ Frappe v15 با نام canonical `sandoghche_core` و ماژول `Sandoghche Core`. فقط L1 (schema) پیاده شده؛ L2 (`services/`) و L3 (`api/`) عمداً خالی‌اند تا P2+. جزئیات: [apps/frappe/sandoghche_core/README.md](apps/frappe/sandoghche_core/README.md).
+
 ## وضعیت
 - **نسخه:** Foundation Contract v1.1 (شامل ۲۶ یافته‌ی بازبینی متخاصمِ حل‌شده).
 - **منبع:** استخراج‌شده از طرح تأییدشده `C:\Users\asus\.claude\plans\lead-platform-cosmic-kettle.md`.
-- **مرحله‌ی فعلی:** Gate A امضا شد (`ARCH_SIGNED_OFF`، planning/004) — P0 کامل. پیاده‌سازی هنوز شروع نشده؛ P1 فقط به‌صورت schema-only روی Frappe مجاز است.
+- **مرحله‌ی فعلی:** P1 (Frappe schema foundation). Gate A امضا شد (`ARCH_SIGNED_OFF`، planning/004). DocType schemaها ساخته شدند؛ Gate B (`SCHEMA_FROZEN`) منتظر `bench migrate` تمیز روی یک bench نصب‌شده است (در این محیط bench موجود نیست).

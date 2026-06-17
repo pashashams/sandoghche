@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "spread_bps_buy",
+  "spread_bps_sell",
+  "markup_flat_rial_per_gram",
+  "trading_halted",
+  "price_tick_ttl_seconds",
+  "price_snapshot_ttl_seconds",
+  "max_daily_trade_rial"
+ ],
+ "fields": [
+  {
+   "fieldname": "spread_bps_buy",
+   "fieldtype": "Int",
+   "label": "Spread Bps Buy",
+   "description": "RRF-18."
+  },
+  {
+   "fieldname": "spread_bps_sell",
+   "fieldtype": "Int",
+   "label": "Spread Bps Sell",
+   "description": "RRF-18."
+  },
+  {
+   "fieldname": "markup_flat_rial_per_gram",
+   "fieldtype": "Long Int",
+   "label": "Markup Flat Rial Per Gram",
+   "description": "RRF-18."
+  },
+  {
+   "fieldname": "trading_halted",
+   "fieldtype": "Check",
+   "label": "Trading Halted"
+  },
+  {
+   "fieldname": "price_tick_ttl_seconds",
+   "fieldtype": "Int",
+   "label": "Price Tick Ttl Seconds",
+   "default": "60"
+  },
+  {
+   "fieldname": "price_snapshot_ttl_seconds",
+   "fieldtype": "Int",
+   "label": "Price Snapshot Ttl Seconds",
+   "default": "30"
+  },
+  {
+   "fieldname": "max_daily_trade_rial",
+   "fieldtype": "Long Int",
+   "label": "Max Daily Trade Rial",
+   "description": "RRF-25: ceiling on SETTLED + active CONFIRMED."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sandoghche Core",
+ "name": "System Config",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Finance Approver",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Pricing Operator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "delete": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "print": 1,
+   "export": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}
