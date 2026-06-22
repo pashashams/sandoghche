@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts.bak
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files (no secrets in the repo) — but DO keep the placeholder template
+.env
+.env.*
+!.env.example
+
+# typescript / misc
+*.tsbuildinfo
+
+# os / editor
+.DS_Store
+Thumbs.db

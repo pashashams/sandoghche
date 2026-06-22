@@ -1,6 +1,12 @@
 # صندوقچه — Project Documentation
 
-> **وضعیت: P1 — پایه‌ی schema (Frappe).** Gate A (`ARCH_SIGNED_OFF`) امضا شده (planning/004) و کار P1 فقط به‌صورت **schema-only** آغاز شده است: `apps/frappe/sandoghche_core` شامل DocType schemaها، naming، linkها، permissionها، نقش‌های canonical و fixtureِ GOLD18 است. **هیچ منطق مالی، ledger posting، wallet/trade/payment/withdrawal، DB trigger، یا API endpoint وجود ندارد** و نباید تا فازهای بعدی (planning/000) ساخته شود. هیچ frontend/Next.js، Docker/deploy یا تغییر production هنوز مجاز نیست.
+> **وضعیت: پایان P3 — پوسته‌ی وب مشتری (mock-only).** Gateهای A (`ARCH_SIGNED_OFF`)،
+> B (`SCHEMA_FROZEN`)، C (`LEDGER_PROVEN`) و **D (`FRONTEND_SHELL_READY`، planning/007)**
+> احراز شده‌اند. backend در `apps/frappe/sandoghche_core` شامل schema (P1) + پایه‌ی لجر
+> immutable با DB-trigger/Balance Lock/idempotency/reversal (P2) است. frontend در
+> [`apps/frontend`](apps/frontend) یک Next.js (App Router) RTL با design system مالی،
+> داشبورد `/app/home` و اسکلت BFF است — **فقط mock**، بدون اتصال واقعی Frappe/auth/PSP/ledger.
+> هنوز هیچ auth/KYC/پرداخت/settlement واقعی یا Docker/deploy مجاز نیست (تا P4+).
 
 «صندوقچه» یک پلتفرم خرید/فروش/نگهداری دارایی‌های پشتوانه‌دار (شروع با طلای آب‌شده `GOLD18`) است. معماری **ledger-first، ممیزی‌پذیر و asset-agnostic**. مدل اولیه مشابه Milli Gold اما نه یک کپی ظاهری.
 
@@ -41,6 +47,7 @@
 | [004-gate-a-arch-signed-off.md](docs/planning/004-gate-a-arch-signed-off.md) | امضای رسمی Gate A (`ARCH_SIGNED_OFF`) + محدوده‌ی مجاز P1 |
 | [005-gate-b-schema-frozen-validation.md](docs/planning/005-gate-b-schema-frozen-validation.md) | گزارش اعتبارسنجی Gate B (`SCHEMA_FROZEN`) روی bench واقعی Frappe v15 |
 | [006-gate-c-ledger-proven-validation.md](docs/planning/006-gate-c-ledger-proven-validation.md) | گزارش اعتبارسنجی Gate C (`LEDGER_PROVEN`) — P2 پایه‌ی لجر + DB triggers + ۲۲ تست invariant |
+| [007-gate-d-frontend-shell-validation.md](docs/planning/007-gate-d-frontend-shell-validation.md) | گزارش اعتبارسنجی Gate D (`FRONTEND_SHELL_READY`) — P3 پوسته‌ی وب + design system + اسکلت BFF (mock) |
 
 ### adr/
 ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Records).
@@ -48,7 +55,13 @@ ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Re
 ### apps/frappe/sandoghche_core/ (P1 schema + P2 ledger foundation)
 اپ Frappe v15 با نام canonical `sandoghche_core` و ماژول `Sandoghche Core`. L1 (schema، P1) + **L2 Service Layer پایه‌ی لجر (P2)**: `services/` شامل `ledger_service`/`balance_service`/`lock_service`/`idempotency_service`/`reversal_service`/`adjustment_service` + DB-trigger immutability. L3 (`api/`) هنوز خالی است. جزئیات: [apps/frappe/sandoghche_core/README.md](apps/frappe/sandoghche_core/README.md).
 
+### apps/frontend/ (P3 web shell — mock-only)
+اپ Next.js (App Router) با TypeScript، Tailwind v4 و RTL فارسی. design system مالی،
+داشبورد مشتری `/app/home` (بر اساس product/004)، تجربه‌ی تراکنش، جریان‌های mock خرید/فروش/کیف‌پول،
+و اسکلت BFF (`src/app/api/*` با envelope canonical). `FRAPPE_BASE_URL` فقط server-side و بدون leak در bundle.
+هیچ اتصال واقعی backend در P3. جزئیات: [apps/frontend/README.md](apps/frontend/README.md).
+
 ## وضعیت
 - **نسخه:** Foundation Contract v1.1 (شامل ۲۶ یافته‌ی بازبینی متخاصمِ حل‌شده).
 - **منبع:** استخراج‌شده از طرح تأییدشده `C:\Users\asus\.claude\plans\lead-platform-cosmic-kettle.md`.
-- **مرحله‌ی فعلی:** پایان P2. Gate A (`ARCH_SIGNED_OFF`)، Gate B (`SCHEMA_FROZEN`) و **Gate C (`LEDGER_PROVEN`، planning/006)** احراز شدند — پایه‌ی لجر immutable با DB-trigger، Balance Lock، idempotency و reversal/adjustment روی MariaDB واقعی با ۲۲ تست invariant سبز اثبات شد. آماده برای **P3** (Web shell + design system + BFF skeleton). هنوز هیچ frontend/PSP/KYC/settlement/deploy وجود ندارد.
+- **مرحله‌ی فعلی:** پایان P3. Gateهای A (`ARCH_SIGNED_OFF`)، B (`SCHEMA_FROZEN`)، C (`LEDGER_PROVEN`، planning/006) و **D (`FRONTEND_SHELL_READY`، planning/007)** احراز شدند — پوسته‌ی وب مشتری RTL با design system مالی، داشبورد `/app/home` و اسکلت BFF به‌صورت mock-only ساخته شد (typecheck/lint/build سبز، بدون leak `FRAPPE_BASE_URL`). آماده برای **P4** (Identity: OTP/KYC/Profile/Bank/Device Session). هنوز هیچ اتصال واقعی PSP/KYC/settlement/deploy وجود ندارد.
