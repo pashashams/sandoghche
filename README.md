@@ -29,6 +29,7 @@
 | [001-user-journeys.md](docs/product/001-user-journeys.md) | جریان‌های J1–J12 + microcopy + حالت‌های خطا |
 | [002-customer-web-app-ux.md](docs/product/002-customer-web-app-ux.md) | design system + spec هر صفحه + navigation |
 | [003-admin-ux-frappe-desk.md](docs/product/003-admin-ux-frappe-desk.md) | workspaceها + separation of duties |
+| [004-financial-dashboard-spec.md](docs/product/004-financial-dashboard-spec.md) | spec داشبورد مالی مشتری (`/app/home`) + داشبورد ادمین/مالی Desk + drill-down/safety UX |
 
 ### planning/
 | فایل | موضوع |
