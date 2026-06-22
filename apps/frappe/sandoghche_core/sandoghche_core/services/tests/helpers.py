@@ -1,0 +1,33 @@
+# Copyright (c) 2026, Sandoghche
+# Test helpers. Per testing strategy §6, all seed balance flows through the
+# Service Layer (never a direct ledger insert) so fixtures honour the invariants.
+
+import uuid
+
+import frappe
+
+from sandoghche_core.services import ledger_service
+
+
+def make_customer():
+    doc = frappe.get_doc({
+        "doctype": "Customer Profile",
+        "full_name": "Test Customer",
+        "mobile": "0" + uuid.uuid4().hex[:10],
+        "is_active": 1,
+    })
+    doc.flags.ignore_permissions = True
+    doc.insert(ignore_permissions=True)
+    return doc.name
+
+
+def uref(prefix="REF"):
+    return "{0}-{1}".format(prefix, uuid.uuid4().hex[:10])
+
+
+def deposit(customer, amount, key=None):
+    return ledger_service.post_fiat_entry(
+        customer=customer, signed_amount=amount, entry_type="DEPOSIT",
+        reference_doctype="Payment Gateway Transaction", reference_name=uref("PG"),
+        idempotency_key=key or ("DEP:" + uuid.uuid4().hex),
+    )

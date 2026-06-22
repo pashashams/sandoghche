@@ -32,7 +32,9 @@ fixtures = [
 	{"dt": "Asset Product", "filters": [["asset_code", "=", "GOLD18"]]},
 ]
 
-# Composite ledger index that must also exist on a fresh install (Gate B).
+# Schema guards that must exist on fresh install AND every migrate:
+#   - composite (customer, asset_code) index on both ledgers (Gate B)
+#   - DB immutability triggers on ledger/audit/price tables (Gate C, ADR-0006 L4)
 # Idempotent; no financial logic. See sandoghche_core/setup.py.
-after_install = "sandoghche_core.setup.ensure_ledger_indexes"
-after_migrate = "sandoghche_core.setup.ensure_ledger_indexes"
+after_install = "sandoghche_core.setup.ensure_schema_guards"
+after_migrate = "sandoghche_core.setup.ensure_schema_guards"

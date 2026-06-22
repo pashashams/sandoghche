@@ -51,21 +51,19 @@
   },
   {
    "fieldname": "kyc_tier",
-   "fieldtype": "Select",
+   "fieldtype": "Data",
    "label": "Kyc Tier",
-   "options": "TIER_0\nTIER_1\nTIER_2",
    "read_only": 1,
    "is_virtual": 1,
-   "description": "Derived (Virtual, RRF-24). Computed in Service Layer (P2); never persisted."
+   "description": "Derived (Virtual, RRF-24): TIER_0/TIER_1/TIER_2, computed in Service Layer (P4+); never persisted. Options intentionally omitted: Frappe evaluates a virtual field's `options` as a value expression, so a choices list there breaks document creation."
   },
   {
    "fieldname": "risk_level",
-   "fieldtype": "Select",
+   "fieldtype": "Data",
    "label": "Risk Level",
-   "options": "LOW\nMEDIUM\nHIGH\nBLOCKED",
    "read_only": 1,
    "is_virtual": 1,
-   "description": "Derived (Virtual). Computed in Service Layer (P2); never persisted."
+   "description": "Derived (Virtual): LOW/MEDIUM/HIGH/BLOCKED, computed in Service Layer (P4+); never persisted. Options intentionally omitted (see kyc_tier)."
   },
   {
    "fieldname": "is_active",
