@@ -38,6 +38,7 @@
 | [002-open-questions.md](docs/planning/002-open-questions.md) | سؤالات باز (PSP، مجوز، KYC، کارمزد، سقف، custody، delivery) |
 | [003-implementation-readiness-gates.md](docs/planning/003-implementation-readiness-gates.md) | چک‌لیست آمادگی پیش از P1 |
 | [004-gate-a-arch-signed-off.md](docs/planning/004-gate-a-arch-signed-off.md) | امضای رسمی Gate A (`ARCH_SIGNED_OFF`) + محدوده‌ی مجاز P1 |
+| [005-gate-b-schema-frozen-validation.md](docs/planning/005-gate-b-schema-frozen-validation.md) | گزارش اعتبارسنجی Gate B (`SCHEMA_FROZEN`) روی bench واقعی Frappe v15 |
 
 ### adr/
 ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Records).
@@ -48,4 +49,4 @@ ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Re
 ## وضعیت
 - **نسخه:** Foundation Contract v1.1 (شامل ۲۶ یافته‌ی بازبینی متخاصمِ حل‌شده).
 - **منبع:** استخراج‌شده از طرح تأییدشده `C:\Users\asus\.claude\plans\lead-platform-cosmic-kettle.md`.
-- **مرحله‌ی فعلی:** P1 (Frappe schema foundation). Gate A امضا شد (`ARCH_SIGNED_OFF`، planning/004). DocType schemaها ساخته شدند؛ Gate B (`SCHEMA_FROZEN`) منتظر `bench migrate` تمیز روی یک bench نصب‌شده است (در این محیط bench موجود نیست).
+- **مرحله‌ی فعلی:** پایان P1. Gate A (`ARCH_SIGNED_OFF`، planning/004) و **Gate B (`SCHEMA_FROZEN`، planning/005)** هر دو احراز شدند — schema روی یک bench واقعی Frappe v15 (Docker) تمیز migrate شد و همه‌ی index/fixture/permissionها تأیید شدند. آماده برای **P2** (Service Layer + ledger + DB triggers + Balance Lock). هنوز هیچ منطق مالی/frontend/deploy وجود ندارد.

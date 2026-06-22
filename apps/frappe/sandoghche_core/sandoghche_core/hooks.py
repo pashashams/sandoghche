@@ -31,3 +31,8 @@ fixtures = [
 	},
 	{"dt": "Asset Product", "filters": [["asset_code", "=", "GOLD18"]]},
 ]
+
+# Composite ledger index that must also exist on a fresh install (Gate B).
+# Idempotent; no financial logic. See sandoghche_core/setup.py.
+after_install = "sandoghche_core.setup.ensure_ledger_indexes"
+after_migrate = "sandoghche_core.setup.ensure_ledger_indexes"

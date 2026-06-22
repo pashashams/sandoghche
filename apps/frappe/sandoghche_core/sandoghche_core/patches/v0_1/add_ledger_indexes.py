@@ -1,13 +1,12 @@
 # Copyright (c) 2026, Sandoghche
 # Schema-only patch (P1 / Gate B). NO financial logic, NO DB triggers.
 #
-# Gate B requires a composite secondary index (customer, asset_code) on both
-# immutable ledgers. The UNIQUE index on `idempotency_key` is created
-# automatically by Frappe from each field's `unique` flag during migrate.
+# Composite (customer, asset_code) index for the two immutable ledgers. Shares one
+# idempotent implementation with the after_install/after_migrate hooks
+# (sandoghche_core/setup.py), since patches.txt entries are skipped on fresh installs.
 
-import frappe
+from sandoghche_core.setup import ensure_ledger_indexes
 
 
 def execute():
-	for doctype in ("Fiat Wallet Ledger", "Asset Ledger"):
-		frappe.db.add_index(doctype, ["customer", "asset_code"])
+	ensure_ledger_indexes()
