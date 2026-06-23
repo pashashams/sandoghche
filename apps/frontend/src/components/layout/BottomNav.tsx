@@ -6,6 +6,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "@/components/ui/Button";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
   IconArrowDown,
   IconArrowUp,
@@ -81,7 +82,7 @@ export function BottomNav() {
               type="button"
               onClick={() => setTradeOpen(true)}
               aria-label="خرید و فروش طلا"
-              className="-mt-6 grid size-14 place-items-center rounded-full bg-gold-500 text-on-gold shadow-md ring-4 ring-surface active:scale-95"
+              className="-mt-6 grid size-14 place-items-center rounded-full bg-gold-500 text-on-gold shadow-[var(--shadow-md)] ring-4 ring-surface active:scale-95"
             >
               <IconSwap size={26} />
             </button>
@@ -136,6 +137,9 @@ export function BottomNav() {
             </li>
           ))}
         </ul>
+        <div className="mt-1 border-t border-border pt-1">
+          <ThemeToggle variant="labeled" />
+        </div>
       </BottomSheet>
     </>
   );

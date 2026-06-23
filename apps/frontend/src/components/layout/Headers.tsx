@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { SessionKycChip } from "@/components/session/SessionKycChip";
 import { useBalanceVisibility } from "./BalanceVisibility";
 import { IconBell, IconChevronRight, IconEye, IconEyeOff } from "@/components/ui/icons";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import type { KycStatus } from "@/lib/types";
 
 /** Home header: greeting, KYC chip, balance-hide toggle, notifications. */
@@ -27,6 +28,7 @@ export function AppHeader({
         <SessionKycChip fallback={kyc} className="mt-1.5" />
       </div>
       <div className="flex items-center gap-1">
+        <ThemeToggle />
         <button
           type="button"
           onClick={toggle}
@@ -82,6 +84,7 @@ export function SubHeader({
         {subtitle && <p className="truncate text-caption text-ink-muted">{subtitle}</p>}
       </div>
       {action}
+      <ThemeToggle />
     </header>
   );
 }

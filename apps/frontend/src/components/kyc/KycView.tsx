@@ -67,7 +67,7 @@ export function KycView({ kyc }: { kyc: KycStatus }) {
                   s.state === "done"
                     ? "border-credit bg-credit-bg text-credit"
                     : s.state === "current"
-                      ? "border-gold-500 bg-gold-50 text-gold-700"
+                      ? "border-info bg-info-bg text-info"
                       : "border-border-strong bg-surface text-ink-faint",
                 )}
               >

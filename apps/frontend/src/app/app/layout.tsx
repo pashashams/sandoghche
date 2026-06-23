@@ -16,7 +16,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <BalanceVisibilityProvider>
         <ToastProvider>
           <div className="flex min-h-dvh justify-center bg-page">
-            <div className="relative flex min-h-dvh w-full max-w-[var(--container-frame)] flex-col bg-surface shadow-sm">
+            <div className="relative flex min-h-dvh w-full max-w-[var(--container-frame)] flex-col bg-surface shadow-[var(--shadow-sm)]">
               <main className="flex-1 pb-28">{children}</main>
               <BottomNav />
             </div>

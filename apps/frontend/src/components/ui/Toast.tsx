@@ -54,7 +54,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              "pointer-events-auto flex w-full max-w-[calc(var(--container-frame)-2rem)] items-center gap-2 rounded-lg border bg-surface px-3.5 py-3 text-body shadow-md",
+              "pointer-events-auto flex w-full max-w-[calc(var(--container-frame)-2rem)] items-center gap-2 rounded-lg border bg-surface px-3.5 py-3 text-body shadow-[var(--shadow-md)]",
               "motion-safe:animate-[sheet-up_0.22s_ease]",
               toneStyles[t.tone],
             )}

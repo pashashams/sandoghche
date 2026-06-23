@@ -57,7 +57,7 @@ export function BottomSheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          "relative w-full max-w-[var(--container-frame)] rounded-t-xl bg-surface shadow-sheet outline-none",
+          "relative w-full max-w-[var(--container-frame)] rounded-t-xl bg-surface shadow-[var(--shadow-sheet)] outline-none",
           "max-h-[88vh] overflow-y-auto",
           "motion-safe:animate-[sheet-up_0.28s_cubic-bezier(0.2,0,0,1)]",
         )}

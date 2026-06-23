@@ -54,7 +54,7 @@ export function SectionTitle({
 export function TrustNote({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex items-start gap-1.5 text-caption leading-relaxed text-ink-muted">
-      <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-gold-400" />
+      <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-trust" />
       <span>{children}</span>
     </p>
   );

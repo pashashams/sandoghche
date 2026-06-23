@@ -208,3 +208,16 @@ export const IconRefresh = (p: IconProps) => (
     <path d="M19 3.5V8h-4.5" />
   </Base>
 );
+
+export const IconSun = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2.6v2.4M12 19v2.4M4.5 4.5l1.7 1.7M17.8 17.8l1.7 1.7M2.6 12H5M19 12h2.4M4.5 19.5l1.7-1.7M17.8 6.2l1.7-1.7" />
+  </Base>
+);
+
+export const IconMoon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M20 13.6A8 8 0 1 1 10.4 4a6.3 6.3 0 0 0 9.6 9.6Z" />
+  </Base>
+);

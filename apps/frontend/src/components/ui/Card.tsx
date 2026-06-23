@@ -20,7 +20,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "relative overflow-hidden rounded-lg bg-surface border border-border shadow-xs",
+        "relative overflow-hidden rounded-lg bg-surface border border-border shadow-[var(--shadow-xs)]",
         padded && "p-4",
         className,
       )}

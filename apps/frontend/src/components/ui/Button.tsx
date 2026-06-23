@@ -15,7 +15,7 @@ export type ButtonVariant =
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  gold: "bg-gold-500 text-on-gold hover:bg-gold-400 active:bg-gold-600 shadow-xs",
+  gold: "bg-gold-500 text-on-gold hover:bg-gold-400 active:bg-gold-600 shadow-[var(--shadow-xs)]",
   solid: "bg-ink text-surface hover:opacity-90 active:opacity-100",
   outline: "border border-border-strong text-ink bg-surface hover:bg-surface-sunken",
   ghost: "text-ink hover:bg-surface-sunken",
