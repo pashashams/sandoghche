@@ -31,3 +31,18 @@ def deposit(customer, amount, key=None):
         reference_doctype="Payment Gateway Transaction", reference_name=uref("PG"),
         idempotency_key=key or ("DEP:" + uuid.uuid4().hex),
     )
+
+
+# ── Identity test helpers (P4) ───────────────────────────────────────────────
+
+
+def rand_mobile():
+    """A unique valid 09XXXXXXXXX mobile (avoids cross-test OTP cache collisions)."""
+    digits = "".join(str(int(c, 16) % 10) for c in uuid.uuid4().hex[:9])
+    return "09" + digits
+
+
+def make_customer_by_mobile(mobile=None):
+    """Register a customer via the identity service (register-or-login path)."""
+    from sandoghche_core.services import identity_service
+    return identity_service.get_or_create_customer_by_mobile(mobile or rand_mobile())

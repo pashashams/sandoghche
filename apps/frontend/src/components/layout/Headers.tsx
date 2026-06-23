@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { KycChip } from "@/components/dashboard/KycChip";
+import { SessionKycChip } from "@/components/session/SessionKycChip";
 import { useBalanceVisibility } from "./BalanceVisibility";
 import { IconBell, IconChevronRight, IconEye, IconEyeOff } from "@/components/ui/icons";
 import type { KycStatus } from "@/lib/types";
@@ -24,7 +24,7 @@ export function AppHeader({
       <div className="min-w-0">
         <p className="text-caption text-ink-muted">سلام، خوش آمدید</p>
         <h1 className="truncate text-h1 font-bold text-ink">{name}</h1>
-        <KycChip kyc={kyc} className="mt-1.5" />
+        <SessionKycChip fallback={kyc} className="mt-1.5" />
       </div>
       <div className="flex items-center gap-1">
         <button

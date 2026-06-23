@@ -23,3 +23,28 @@ class ReversalError(LedgerError):
 
 class ImmutableLedgerError(LedgerError):
     """Attempt to mutate an immutable posted entry (I-1)."""
+
+
+# ── Identity / onboarding (P4) ───────────────────────────────────────────────
+
+
+class IdentityError(frappe.ValidationError):
+    """Base for identity/onboarding errors. Carries a canonical `code` so the
+    API/BFF can map to the Persian message table (Foundation G + identity codes).
+    The raw message is for logs only; never surfaced verbatim to the user."""
+
+    def __init__(self, code, message=None):
+        self.code = code
+        super().__init__(message or code)
+
+
+class OtpError(IdentityError):
+    """OTP request/verify failed (invalid / expired / too many / cooldown)."""
+
+
+class PermissionScopeError(IdentityError):
+    """Actor tried to access a resource that is not theirs (RRF-19)."""
+
+
+class ProviderError(IdentityError):
+    """A mock/sandbox provider rejected the request (KYC / bank verification)."""

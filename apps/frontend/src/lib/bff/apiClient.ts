@@ -18,12 +18,7 @@ export class BffError extends Error {
   }
 }
 
-export async function bffGet<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
-    ...init,
-    headers: { Accept: "application/json", ...init?.headers },
-  });
-  const body = (await res.json()) as ApiEnvelope<T>;
+function unwrap<T>(body: ApiEnvelope<T>): T {
   if (!body.ok) {
     throw new BffError(
       body.error.code,
@@ -32,4 +27,40 @@ export async function bffGet<T>(path: string, init?: RequestInit): Promise<T> {
     );
   }
   return body.data;
+}
+
+export async function bffGet<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, {
+    ...init,
+    headers: { Accept: "application/json", ...init?.headers },
+  });
+  return unwrap<T>((await res.json()) as ApiEnvelope<T>);
+}
+
+/** Read the double-submit CSRF token from the readable cookie. */
+export function readCsrfToken(): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|;\s*)sandoghche_csrf=([^;]+)/);
+  return match ? decodeURIComponent(match[1]!) : null;
+}
+
+/** POST JSON to a BFF route, attaching the CSRF token for mutations. */
+export async function bffPost<T>(
+  path: string,
+  payload?: unknown,
+  init?: RequestInit,
+): Promise<T> {
+  const csrf = readCsrfToken();
+  const res = await fetch(path, {
+    method: "POST",
+    ...init,
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...(csrf ? { "X-CSRF-Token": csrf } : {}),
+      ...init?.headers,
+    },
+    body: payload !== undefined ? JSON.stringify(payload) : undefined,
+  });
+  return unwrap<T>((await res.json()) as ApiEnvelope<T>);
 }

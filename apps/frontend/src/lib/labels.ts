@@ -133,6 +133,7 @@ export const tradeOrderStatusTone: Record<TradeOrderStatus, StatusTone> = {
  * Raw tracebacks are never surfaced; the BFF returns these codes.
  */
 export const errorCodeFa: Record<string, string> = {
+  // Foundation G (financial / auth)
   KYC_TIER_REQUIRED: "برای این عملیات باید سطح احراز هویت شما کامل باشد.",
   ASSET_NOT_TRADABLE: "این دارایی در حال حاضر قابل معامله نیست.",
   RISK_BLOCKED: "به دلیل بررسی امنیتی، این عملیات موقتاً مسدود است.",
@@ -141,6 +142,23 @@ export const errorCodeFa: Record<string, string> = {
   AMOUNT_OUT_OF_RANGE: "مبلغ خارج از بازه مجاز است.",
   BANK_NOT_VERIFIED: "ابتدا باید یک حساب بانکی تأییدشده ثبت کنید.",
   PRICE_SNAPSHOT_EXPIRED: "قیمت منقضی شد؛ دوباره استعلام بگیرید.",
+  UNAUTHENTICATED: "لطفاً ابتدا وارد شوید.",
+  CSRF_INVALID: "نشست شما نامعتبر است؛ صفحه را تازه کنید.",
+  RATE_LIMITED: "تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره تلاش کنید.",
+  VALIDATION_ERROR: "اطلاعات ورودی نامعتبر است.",
+  INTERNAL_ERROR: "خطای غیرمنتظره‌ای رخ داد.",
+  // Identity / onboarding (P4)
+  OTP_INVALID: "کد تأیید نادرست است.",
+  OTP_EXPIRED: "کد تأیید منقضی شده؛ دوباره درخواست دهید.",
+  OTP_TOO_MANY: "تعداد تلاش‌ها زیاد است؛ کد جدید بگیرید.",
+  OTP_COOLDOWN: "کمی صبر کنید و سپس دوباره کد بخواهید.",
+  MOBILE_INVALID: "شماره موبایل نامعتبر است.",
+  NATIONAL_ID_INVALID: "کد ملی نامعتبر است.",
+  IBAN_INVALID: "شماره شبا نامعتبر است.",
+  KYC_ALREADY_VERIFIED: "احراز هویت شما قبلاً تکمیل شده است.",
+  BANK_VERIFY_FAILED: "تأیید مالکیت حساب بانکی ناموفق بود.",
+  NOT_FOUND: "موردی یافت نشد.",
+  FORBIDDEN: "به این منبع دسترسی ندارید.",
   UNKNOWN: "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
 };
 

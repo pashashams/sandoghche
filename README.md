@@ -48,20 +48,23 @@
 | [005-gate-b-schema-frozen-validation.md](docs/planning/005-gate-b-schema-frozen-validation.md) | گزارش اعتبارسنجی Gate B (`SCHEMA_FROZEN`) روی bench واقعی Frappe v15 |
 | [006-gate-c-ledger-proven-validation.md](docs/planning/006-gate-c-ledger-proven-validation.md) | گزارش اعتبارسنجی Gate C (`LEDGER_PROVEN`) — P2 پایه‌ی لجر + DB triggers + ۲۲ تست invariant |
 | [007-gate-d-frontend-shell-validation.md](docs/planning/007-gate-d-frontend-shell-validation.md) | گزارش اعتبارسنجی Gate D (`FRONTEND_SHELL_READY`) — P3 پوسته‌ی وب + design system + اسکلت BFF (mock) |
+| [008-gate-e-identity-onboarding-validation.md](docs/planning/008-gate-e-identity-onboarding-validation.md) | گزارش اعتبارسنجی Gate E (`IDENTITY_ONBOARDING_READY`) — P4 OTP/KYC/Profile/Bank/Device Session + مرز BFF واقعی (provider mock) |
 
 ### adr/
 ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Records).
 
-### apps/frappe/sandoghche_core/ (P1 schema + P2 ledger foundation)
-اپ Frappe v15 با نام canonical `sandoghche_core` و ماژول `Sandoghche Core`. L1 (schema، P1) + **L2 Service Layer پایه‌ی لجر (P2)**: `services/` شامل `ledger_service`/`balance_service`/`lock_service`/`idempotency_service`/`reversal_service`/`adjustment_service` + DB-trigger immutability. L3 (`api/`) هنوز خالی است. جزئیات: [apps/frappe/sandoghche_core/README.md](apps/frappe/sandoghche_core/README.md).
+### apps/frappe/sandoghche_core/ (P1 schema + P2 ledger + P4 identity)
+اپ Frappe v15 با نام canonical `sandoghche_core` و ماژول `Sandoghche Core`. L1 (schema، P1) + **L2 Service Layer پایه‌ی لجر (P2)**: `services/` شامل `ledger_service`/`balance_service`/`lock_service`/`idempotency_service`/`reversal_service`/`adjustment_service` + DB-trigger immutability. **P4 هویت/onboarding (L2+L3):** `otp_service`/`identity_service`/`kyc_service`/`bank_account_service`/`device_session_service`/`audit_service` + `providers/` (mock OTP/KYC/bank) + `api/` (auth/profile/kyc/bank/device — whitelisted نازک). جزئیات: [apps/frappe/sandoghche_core/README.md](apps/frappe/sandoghche_core/README.md).
 
-### apps/frontend/ (P3 web shell — mock-only)
+### apps/frontend/ (P3 web shell + P4 identity)
 اپ Next.js (App Router) با TypeScript، Tailwind v4 و RTL فارسی. design system مالی،
-داشبورد مشتری `/app/home` (بر اساس product/004)، تجربه‌ی تراکنش، جریان‌های mock خرید/فروش/کیف‌پول،
-و اسکلت BFF (`src/app/api/*` با envelope canonical). `FRAPPE_BASE_URL` فقط server-side و بدون leak در bundle.
-هیچ اتصال واقعی backend در P3. جزئیات: [apps/frontend/README.md](apps/frontend/README.md).
+داشبورد مشتری `/app/home` (بر اساس product/004)، تجربه‌ی تراکنش، جریان‌های mock خرید/فروش/کیف‌پول.
+**P4:** مرز BFF واقعی Browser→Next.js→Frappe (نشست httpOnly + CSRF + rate-limit) و صفحات هویت متصل
+(`/app/login` OTP، `/app/kyc`، `/app/profile`، `/app/security` + gating داشبورد) با backend دوگانه
+(mock پیش‌فرض / frappe). دادهٔ مالی همچنان mock. `FRAPPE_BASE_URL` فقط server-side و بدون leak در bundle.
+جزئیات: [apps/frontend/README.md](apps/frontend/README.md).
 
 ## وضعیت
 - **نسخه:** Foundation Contract v1.1 (شامل ۲۶ یافته‌ی بازبینی متخاصمِ حل‌شده).
 - **منبع:** استخراج‌شده از طرح تأییدشده `C:\Users\asus\.claude\plans\lead-platform-cosmic-kettle.md`.
-- **مرحله‌ی فعلی:** پایان P3. Gateهای A (`ARCH_SIGNED_OFF`)، B (`SCHEMA_FROZEN`)، C (`LEDGER_PROVEN`، planning/006) و **D (`FRONTEND_SHELL_READY`، planning/007)** احراز شدند — پوسته‌ی وب مشتری RTL با design system مالی، داشبورد `/app/home` و اسکلت BFF به‌صورت mock-only ساخته شد (typecheck/lint/build سبز، بدون leak `FRAPPE_BASE_URL`). آماده برای **P4** (Identity: OTP/KYC/Profile/Bank/Device Session). هنوز هیچ اتصال واقعی PSP/KYC/settlement/deploy وجود ندارد.
+- **مرحله‌ی فعلی:** پایان P4. Gateهای A (`ARCH_SIGNED_OFF`)، B (`SCHEMA_FROZEN`)، C (`LEDGER_PROVEN`، planning/006)، D (`FRONTEND_SHELL_READY`، planning/007) و **E (`IDENTITY_ONBOARDING_READY`، planning/008)** احراز شدند — بنیان هویت/onboarding (OTP، Customer Profile، KYC mock-Shahkar، Bank Account، Device Session) روی Service Layer + API نازک + مرز BFF واقعی (نشست/CSRF/rate-limit) ساخته شد؛ provider‌ها mock، دادهٔ مالی mock، و بدون حرکت پول. آماده برای **P5** (Rial Wallet + PSP(Zarinpal) + Withdrawal(HOLD) + Reconciliation کامل). هنوز هیچ اتصال واقعی PSP/KYC/settlement/deploy وجود ندارد.
