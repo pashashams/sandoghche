@@ -27,9 +27,10 @@ import {
 } from "@/lib/types";
 
 /**
- * Frappe-backed app-data backend (the real financial boundary), wired in Phase 5B
- * to the read-only `sandoghche_core.api.app_data.*` whitelisted methods. Active
- * only when IDENTITY_BACKEND=frappe AND NEXT_PUBLIC_USE_MOCK_DATA=false.
+ * Frappe-backed app-data backend (the real financial boundary). Reads use
+ * `sandoghche_core.api.app_data.*`; P5A wallet mutations use `api.payments` and
+ * `api.wallet`. Active only when IDENTITY_BACKEND=frappe AND
+ * NEXT_PUBLIC_USE_MOCK_DATA=false.
  *
  * Mirrors `frappeIdentityBackend`: the server-only `callMethod` attaches the
  * service token + X-Sandoghche-Actor header (the customer the BFF resolved from
@@ -44,6 +45,8 @@ import {
 
 const M = "sandoghche_core.api.app_data";
 const Q = "sandoghche_core.api.quotes";
+const P = "sandoghche_core.api.payments";
+const W = "sandoghche_core.api.wallet";
 
 interface Envelope<T> {
   ok: boolean;
@@ -93,6 +96,7 @@ interface BPayment {
   gateway: string;
   reference_id: string | null;
   created_at: string | null;
+  payment_url?: string | null;
 }
 interface BWithdrawal {
   name: string;
@@ -247,6 +251,7 @@ function mapPayment(p: BPayment): PaymentGatewayTransaction {
     gateway: p.gateway,
     createdAt: p.created_at ?? "",
     referenceId: p.reference_id,
+    paymentUrl: p.payment_url ?? null,
   };
 }
 
@@ -456,5 +461,48 @@ export const frappeAppDataBackend: AppDataBackend = {
       await callMethod<Envelope<BQuote>>(`${Q}.cancel_quote`, { quote_id: quoteId }, { actor }),
     );
     return mapQuote(q);
+  },
+
+  async initiateDeposit(actor, input): Promise<PaymentGatewayTransaction> {
+    const p = unwrap(
+      await callMethod<Envelope<BPayment>>(
+        `${P}.initiate_deposit`,
+        {
+          amount_rial: input.amountRial,
+          idempotency_key: input.idempotencyKey,
+        },
+        { actor },
+      ),
+    );
+    return mapPayment(p);
+  },
+
+  async verifyDeposit(actor, input): Promise<PaymentGatewayTransaction> {
+    const p = unwrap(
+      await callMethod<Envelope<BPayment>>(
+        `${P}.verify_deposit`,
+        {
+          payment: input.paymentName,
+          expected_amount_rial: input.expectedAmountRial,
+        },
+        { actor },
+      ),
+    );
+    return mapPayment(p);
+  },
+
+  async requestWithdrawal(actor, input): Promise<WithdrawalRequest> {
+    const w = unwrap(
+      await callMethod<Envelope<BWithdrawal>>(
+        `${W}.request_withdrawal`,
+        {
+          amount_rial: input.amountRial,
+          bank_account: input.bankAccount,
+          idempotency_key: input.idempotencyKey,
+        },
+        { actor },
+      ),
+    );
+    return mapWithdrawal(w);
   },
 };

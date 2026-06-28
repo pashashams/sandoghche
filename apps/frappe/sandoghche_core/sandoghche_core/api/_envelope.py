@@ -29,6 +29,10 @@ FOUNDATION_ERROR_FA = {
     "UPSTREAM_UNAVAILABLE": "قیمت لحظه‌ای در دسترس نیست؛ کمی بعد دوباره تلاش کنید.",
     "INSUFFICIENT_FIAT_BALANCE": "موجودی ریالی شما کافی نیست.",
     "INSUFFICIENT_ASSET_BALANCE": "موجودی طلای شما کافی نیست.",
+    # Wallet PSP / withdrawal sandbox (P5A).
+    "PAYMENT_VERIFY_FAILED": "تأیید پرداخت ناموفق بود؛ اگر مبلغی کسر شده باشد بررسی می‌شود.",
+    "PAYMENT_AMOUNT_MISMATCH": "مبلغ تأییدشده با مبلغ درخواستی یکی نیست؛ پرداخت برای بررسی متوقف شد.",
+    "PAYMENT_ALREADY_FINAL": "این پرداخت قبلاً نهایی شده است.",
 }
 
 ERROR_FA = {**FOUNDATION_ERROR_FA, **IDENTITY_ERROR_FA}

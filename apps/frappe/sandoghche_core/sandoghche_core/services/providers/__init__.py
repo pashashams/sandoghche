@@ -9,6 +9,7 @@ import frappe
 from .otp_provider import MockOtpProvider
 from .kyc_provider import MockKycProvider
 from .bank_verification_provider import MockBankVerificationProvider
+from .psp_provider import MockPspProvider
 
 
 def _config(key, default):
@@ -46,3 +47,12 @@ def get_bank_verification_provider():
             "bank_verification_provider '%s' not available in P4; using MOCK", name
         )
     return MockBankVerificationProvider()
+
+
+def get_psp_provider():
+    name = _config("psp_provider", "SANDBOX")
+    if name and name.upper() not in ("SANDBOX", "MOCK"):
+        frappe.logger("sandoghche").info(
+            "psp_provider '%s' not available in P5A; using SANDBOX", name
+        )
+    return MockPspProvider()

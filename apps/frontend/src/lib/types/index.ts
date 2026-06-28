@@ -224,6 +224,8 @@ export interface PaymentGatewayTransaction {
   createdAt: IsoDateTime;
   /** Customer-visible follow-up reference for failed/refunded cases. */
   referenceId: string | null;
+  /** Sandbox redirect/deep-link returned by the PSP adapter; no secret. */
+  paymentUrl?: string | null;
 }
 
 // ─── Withdrawal Request (F-3) ────────────────────────────────────────────────

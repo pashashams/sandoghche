@@ -5,8 +5,10 @@
 import uuid
 
 import frappe
+from frappe.utils import now_datetime
 
 from sandoghche_core.services import ledger_service
+from sandoghche_core.services.identity_constants import BANK_VERIFIED
 
 
 def make_customer():
@@ -31,6 +33,24 @@ def deposit(customer, amount, key=None):
         reference_doctype="Payment Gateway Transaction", reference_name=uref("PG"),
         idempotency_key=key or ("DEP:" + uuid.uuid4().hex),
     )
+
+
+def make_verified_bank_account(customer):
+    digits = "".join(str(int(c, 16) % 10) for c in uuid.uuid4().hex[:24])
+    doc = frappe.get_doc({
+        "doctype": "Bank Account",
+        "customer": customer,
+        "account_holder_name": "Test Customer",
+        "iban": "IR" + digits,
+        "card_number": "603799••••••" + digits[-4:],
+        "bank_name": "Sandbox Bank",
+        "status": BANK_VERIFIED,
+        "verified_on": now_datetime(),
+        "is_default": 1,
+    })
+    doc.flags.ignore_permissions = True
+    doc.insert(ignore_permissions=True)
+    return doc.name
 
 
 # ── Identity test helpers (P4) ───────────────────────────────────────────────

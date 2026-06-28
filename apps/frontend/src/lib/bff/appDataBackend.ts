@@ -1,11 +1,13 @@
 import type {
   DashboardData,
+  PaymentGatewayTransaction,
   PriceQuote,
   Quote,
   QuoteRequestKind,
   TradeOrder,
   TransactionFilter,
   TransactionItem,
+  WithdrawalRequest,
 } from "@/lib/types";
 import type { AssetsPageData, WalletPageData } from "@/lib/app/types";
 import type { KycStatusView, ProfileView } from "./identityTypes";
@@ -18,9 +20,8 @@ import type { KycStatusView, ProfileView } from "./identityTypes";
  *  - mock   — dev/sandbox default. Reflects the *real* customer's KYC progress:
  *             a verified customer sees the demo portfolio, an unverified/new one
  *             sees honest empty/zero states. No financial behavior is faked.
- *  - frappe — the real boundary. Until financial read endpoints land in a later
- *             phase, returns the honest new-customer empty/zero state derived
- *             from a real customer with no ledger activity (never a fake balance).
+ *  - frappe — the real boundary. Reads and P5A wallet sandbox mutations are
+ *             served by Frappe services; buy/sell settlement is still absent.
  *
  * Identity (profile, KYC, sessions) is NOT here — it stays in the identity
  * backend; the dashboard composes the two.
@@ -47,6 +48,22 @@ export interface BuyQuoteRequest {
   idempotencyKey?: string;
 }
 
+export interface DepositStartRequest {
+  amountRial: number;
+  idempotencyKey?: string;
+}
+
+export interface DepositVerifyRequest {
+  paymentName: string;
+  expectedAmountRial?: number;
+}
+
+export interface WithdrawalRequestInput {
+  amountRial: number;
+  bankAccount?: string;
+  idempotencyKey?: string;
+}
+
 export interface AppDataBackend {
   getDashboard(
     actor: string,
@@ -68,6 +85,21 @@ export interface AppDataBackend {
   getQuote(actor: string, quoteId: string, ctx: AppDataContext): Promise<Quote>;
   /** Cancel one of the actor's own ACTIVE quotes. */
   cancelQuote(actor: string, quoteId: string, ctx: AppDataContext): Promise<Quote>;
+  initiateDeposit(
+    actor: string,
+    input: DepositStartRequest,
+    ctx: AppDataContext,
+  ): Promise<PaymentGatewayTransaction>;
+  verifyDeposit(
+    actor: string,
+    input: DepositVerifyRequest,
+    ctx: AppDataContext,
+  ): Promise<PaymentGatewayTransaction>;
+  requestWithdrawal(
+    actor: string,
+    input: WithdrawalRequestInput,
+    ctx: AppDataContext,
+  ): Promise<WithdrawalRequest>;
 }
 
 /** Real financial data only when Frappe is enabled AND mock data is turned off. */

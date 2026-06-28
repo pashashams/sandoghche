@@ -1,11 +1,13 @@
 import {
   GRAM_IN_BASE,
   type DashboardData,
+  type PaymentGatewayTransaction,
   type PriceQuote,
   type Quote,
   type TradeOrder,
   type TransactionFilter,
   type TransactionItem,
+  type WithdrawalRequest,
 } from "@/lib/types";
 import type { AssetsPageData, WalletPageData } from "@/lib/app/types";
 import type {
@@ -191,5 +193,41 @@ export const mockAppDataBackend: AppDataBackend = {
 
   async cancelQuote(): Promise<Quote> {
     throw new BackendError("NOT_FOUND");
+  },
+
+  async initiateDeposit(_actor, input): Promise<PaymentGatewayTransaction> {
+    const suffix = input.idempotencyKey ?? Date.now().toString(36);
+    return {
+      name: `PG-MOCK-${suffix}`,
+      status: "PENDING",
+      amountRial: input.amountRial,
+      gateway: "SANDBOX",
+      createdAt: new Date().toISOString(),
+      referenceId: `mock-${suffix}`,
+      paymentUrl: `sandbox://payment/mock-${suffix}`,
+    };
+  },
+
+  async verifyDeposit(_actor, input): Promise<PaymentGatewayTransaction> {
+    return {
+      name: input.paymentName,
+      status: "SUCCEEDED",
+      amountRial: input.expectedAmountRial ?? 0,
+      gateway: "SANDBOX",
+      createdAt: new Date().toISOString(),
+      referenceId: `mock-ref-${Date.now().toString(36)}`,
+      paymentUrl: null,
+    };
+  },
+
+  async requestWithdrawal(_actor, input): Promise<WithdrawalRequest> {
+    const suffix = input.idempotencyKey ?? Date.now().toString(36);
+    return {
+      name: `WR-MOCK-${suffix}`,
+      status: "REQUESTED",
+      amountRial: input.amountRial,
+      bankMasked: "IR••••••••••••••••0000",
+      createdAt: new Date().toISOString(),
+    };
   },
 };

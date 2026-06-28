@@ -50,6 +50,13 @@ class ProviderError(IdentityError):
     """A mock/sandbox provider rejected the request (KYC / bank verification)."""
 
 
+# ── Wallet payments / withdrawals (P5A) ──────────────────────────────────────
+
+
+class PaymentError(IdentityError):
+    """Wallet ingress/egress failed with a canonical Foundation G code."""
+
+
 # ── Price engine / quote lock (P6A) ──────────────────────────────────────────
 
 

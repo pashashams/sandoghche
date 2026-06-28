@@ -1,12 +1,11 @@
 # صندوقچه — Project Documentation
 
-> **وضعیت: پایان P3 — پوسته‌ی وب مشتری (mock-only).** Gateهای A (`ARCH_SIGNED_OFF`)،
-> B (`SCHEMA_FROZEN`)، C (`LEDGER_PROVEN`) و **D (`FRONTEND_SHELL_READY`، planning/007)**
-> احراز شده‌اند. backend در `apps/frappe/sandoghche_core` شامل schema (P1) + پایه‌ی لجر
-> immutable با DB-trigger/Balance Lock/idempotency/reversal (P2) است. frontend در
-> [`apps/frontend`](apps/frontend) یک Next.js (App Router) RTL با design system مالی،
-> داشبورد `/app/home` و اسکلت BFF است — **فقط mock**، بدون اتصال واقعی Frappe/auth/PSP/ledger.
-> هنوز هیچ auth/KYC/پرداخت/settlement واقعی یا Docker/deploy مجاز نیست (تا P4+).
+> **وضعیت: پایان P4 + P5A wallet sandbox.** Gateهای A تا E احراز شده‌اند. backend در
+> `apps/frappe/sandoghche_core` شامل schema، لجر immutable، identity/onboarding،
+> app-data/quote read APIs، و اکنون PSP sandbox برای واریز ریال + Withdrawal HOLD است.
+> frontend در [`apps/frontend`](apps/frontend) مرز BFF واقعی، auth/KYC/profile/bank،
+> داده‌های مالی read، quote preview و wallet sandbox را دارد. mock/dev mode حفظ شده است.
+> buy/sell settlement، payout واقعی، production PSP credentials و deploy هنوز خارج از scope هستند.
 
 «صندوقچه» یک پلتفرم خرید/فروش/نگهداری دارایی‌های پشتوانه‌دار (شروع با طلای آب‌شده `GOLD18`) است. معماری **ledger-first، ممیزی‌پذیر و asset-agnostic**. مدل اولیه مشابه Milli Gold اما نه یک کپی ظاهری.
 
@@ -53,18 +52,19 @@
 ### adr/
 ADR-0001 تا ADR-0007 — تصمیمات معماری (Architecture Decision Records).
 
-### apps/frappe/sandoghche_core/ (P1 schema + P2 ledger + P4 identity)
-اپ Frappe v15 با نام canonical `sandoghche_core` و ماژول `Sandoghche Core`. L1 (schema، P1) + **L2 Service Layer پایه‌ی لجر (P2)**: `services/` شامل `ledger_service`/`balance_service`/`lock_service`/`idempotency_service`/`reversal_service`/`adjustment_service` + DB-trigger immutability. **P4 هویت/onboarding (L2+L3):** `otp_service`/`identity_service`/`kyc_service`/`bank_account_service`/`device_session_service`/`audit_service` + `providers/` (mock OTP/KYC/bank) + `api/` (auth/profile/kyc/bank/device — whitelisted نازک). جزئیات: [apps/frappe/sandoghche_core/README.md](apps/frappe/sandoghche_core/README.md).
+### apps/frappe/sandoghche_core/ (schema + ledger + identity + P5A wallet sandbox)
+اپ Frappe v15 با نام canonical `sandoghche_core` و ماژول `Sandoghche Core`. L1 (schema، P1) + **L2 Service Layer پایه‌ی لجر (P2)**: `services/` شامل `ledger_service`/`balance_service`/`lock_service`/`idempotency_service`/`reversal_service`/`adjustment_service` + DB-trigger immutability. **P4 هویت/onboarding (L2+L3):** `otp_service`/`identity_service`/`kyc_service`/`bank_account_service`/`device_session_service`/`audit_service` + `providers/` (mock OTP/KYC/bank) + `api/` (auth/profile/kyc/bank/device — whitelisted نازک). **P5A wallet sandbox:** `payment_service`/`withdrawal_service`/`reconciliation_service` + `providers/psp_provider` و APIهای `payments`/`wallet`. جزئیات: [apps/frappe/sandoghche_core/README.md](apps/frappe/sandoghche_core/README.md).
 
-### apps/frontend/ (P3 web shell + P4 identity)
+### apps/frontend/ (web shell + identity + real app-data + P5A wallet sandbox)
 اپ Next.js (App Router) با TypeScript، Tailwind v4 و RTL فارسی. design system مالی،
 داشبورد مشتری `/app/home` (بر اساس product/004)، تجربه‌ی تراکنش، جریان‌های mock خرید/فروش/کیف‌پول.
 **P4:** مرز BFF واقعی Browser→Next.js→Frappe (نشست httpOnly + CSRF + rate-limit) و صفحات هویت متصل
 (`/app/login` OTP، `/app/kyc`، `/app/profile`، `/app/security` + gating داشبورد) با backend دوگانه
-(mock پیش‌فرض / frappe). دادهٔ مالی همچنان mock. `FRAPPE_BASE_URL` فقط server-side و بدون leak در bundle.
+(mock پیش‌فرض / frappe). در Frappe mode، app-data/quote/wallet sandbox از backend خوانده/اجرا می‌شود.
+`FRAPPE_BASE_URL` فقط server-side و بدون leak در bundle.
 جزئیات: [apps/frontend/README.md](apps/frontend/README.md).
 
 ## وضعیت
 - **نسخه:** Foundation Contract v1.1 (شامل ۲۶ یافته‌ی بازبینی متخاصمِ حل‌شده).
 - **منبع:** استخراج‌شده از طرح تأییدشده `C:\Users\asus\.claude\plans\lead-platform-cosmic-kettle.md`.
-- **مرحله‌ی فعلی:** پایان P4. Gateهای A (`ARCH_SIGNED_OFF`)، B (`SCHEMA_FROZEN`)، C (`LEDGER_PROVEN`، planning/006)، D (`FRONTEND_SHELL_READY`، planning/007) و **E (`IDENTITY_ONBOARDING_READY`، planning/008)** احراز شدند — بنیان هویت/onboarding (OTP، Customer Profile، KYC mock-Shahkar، Bank Account، Device Session) روی Service Layer + API نازک + مرز BFF واقعی (نشست/CSRF/rate-limit) ساخته شد؛ provider‌ها mock، دادهٔ مالی mock، و بدون حرکت پول. آماده برای **P5** (Rial Wallet + PSP(Zarinpal) + Withdrawal(HOLD) + Reconciliation کامل). هنوز هیچ اتصال واقعی PSP/KYC/settlement/deploy وجود ندارد.
+- **مرحله‌ی فعلی:** P5A تکمیل‌شده در کد: واریز ریال sandbox، verify idempotent، credit از مسیر ledger service، mismatch audit/risk، و `Withdrawal Request` + `WITHDRAWAL_HOLD`. Gateهای A تا E پابرجا هستند. آماده برای hardening/تکمیل P5B پس از اجرای migrations/tests روی bench واقعی. هنوز هیچ PSP production، payout واقعی، buy/sell settlement یا deploy وجود ندارد.

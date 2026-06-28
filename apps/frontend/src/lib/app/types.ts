@@ -1,10 +1,8 @@
 /**
  * App data contracts (Phase 5). View models exchanged across the BFF boundary
  * for the authenticated app surfaces. These reuse the canonical domain types in
- * `@/lib/types`; this module only adds the small *page-shaped* bundles the app
- * data client and BFF routes pass around. No new financial concepts are modeled
- * here — buy/sell/payment shapes still live in `@/lib/types` and stay unused by
- * the read paths until a later phase wires settlement.
+ * `@/lib/types`; this module only adds the small *page-shaped* bundles and
+ * wallet mutation payloads the app data client and BFF routes pass around.
  */
 
 import type {
@@ -24,6 +22,25 @@ export interface WalletPageData {
   deposits: PaymentGatewayTransaction[];
   withdrawals: WithdrawalRequest[];
 }
+
+export interface WalletDepositInput {
+  amountRial: number;
+  idempotencyKey?: string;
+}
+
+export interface WalletDepositVerifyInput {
+  paymentName: string;
+  expectedAmountRial?: number;
+}
+
+export interface WalletWithdrawalInput {
+  amountRial: number;
+  bankAccount?: string;
+  idempotencyKey?: string;
+}
+
+export type WalletDepositResult = PaymentGatewayTransaction;
+export type WalletWithdrawalResult = WithdrawalRequest;
 
 /** Gold assets page bundle (`/app/assets`). */
 export interface AssetsPageData {

@@ -12,6 +12,12 @@ import { EmptyState } from "@/components/ui/States";
 import { RialWalletCard } from "@/components/dashboard/BalancesCards";
 import { useToast } from "@/components/ui/Toast";
 import { IconArrowDown, IconArrowUp, IconWallet } from "@/components/ui/icons";
+import {
+  requestWalletWithdrawal,
+  startWalletDeposit,
+  verifyWalletDeposit,
+} from "@/lib/app/api";
+import { BffError } from "@/lib/bff/apiClient";
 import { formatDateFa } from "@/lib/format";
 import {
   paymentStatusFa,
@@ -25,34 +31,91 @@ import type {
   WithdrawalRequest,
 } from "@/lib/types";
 
+function idempotencySuffix(): string {
+  return (
+    globalThis.crypto?.randomUUID?.() ??
+    `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+  );
+}
+
 export function WalletView({
   wallet,
   deposits,
   withdrawals,
+  onRefresh,
 }: {
   wallet: WalletSummary;
   deposits: PaymentGatewayTransaction[];
   withdrawals: WithdrawalRequest[];
+  onRefresh: () => void;
 }) {
   const toast = useToast();
   const [sheet, setSheet] = useState<null | "deposit" | "withdraw">(null);
   const [amount, setAmount] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const close = () => {
+  const resetSheet = () => {
     setSheet(null);
     setAmount("");
+    setFormError(null);
   };
 
-  const submit = () => {
-    const isDeposit = sheet === "deposit";
-    close();
-    toast.show(
-      isDeposit ? "درخواست واریز ثبت شد (نمونه)" : "درخواست برداشت ثبت شد (نمونه)",
-      "success",
-    );
+  const close = () => {
+    if (submitting) return;
+    resetSheet();
   };
 
+  const amountToman = amount === "" ? 0 : Number(amount);
+  const amountRial =
+    Number.isFinite(amountToman) && Number.isInteger(amountToman) ? amountToman * 10 : 0;
   const withdrawMaxToman = Math.floor(wallet.spendableRial / 10);
+  const amountValid =
+    amountToman >= 50_000 && (sheet !== "withdraw" || amountToman <= withdrawMaxToman);
+
+  const submit = async () => {
+    if (!sheet || !amountValid || submitting) return;
+    const currentSheet = sheet;
+    setSubmitting(true);
+    setFormError(null);
+
+    try {
+      if (currentSheet === "deposit") {
+        const payment = await startWalletDeposit({
+          amountRial,
+          idempotencyKey: `PGI:${idempotencySuffix()}`,
+        });
+        const verified = await verifyWalletDeposit({
+          paymentName: payment.name,
+          expectedAmountRial: amountRial,
+        });
+        if (verified.status !== "SUCCEEDED") {
+          const msg = "تأیید پرداخت موفق نبود؛ مبلغی به کیف پول اضافه نشد.";
+          setFormError(msg);
+          toast.show(msg, "error");
+          return;
+        }
+        toast.show("شارژ کیف پول با موفقیت ثبت شد.", "success");
+      } else {
+        await requestWalletWithdrawal({
+          amountRial,
+          idempotencyKey: `WRH:${idempotencySuffix()}`,
+        });
+        toast.show("درخواست برداشت ثبت شد و مبلغ تا بررسی رزرو ماند.", "success");
+      }
+      resetSheet();
+      onRefresh();
+    } catch (err) {
+      const msg =
+        err instanceof BffError ? err.message : "انجام عملیات کیف پول ناموفق بود.";
+      setFormError(msg);
+      toast.show(msg, "error");
+      onRefresh();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const isUnfunded = wallet.derivedRial === 0;
 
   return (
@@ -151,7 +214,14 @@ export function WalletView({
         onClose={close}
         title={sheet === "withdraw" ? "برداشت ریال" : "شارژ کیف پول"}
         footer={
-          <Button variant="gold" size="lg" fullWidth disabled={amount === ""} onClick={submit}>
+          <Button
+            variant="gold"
+            size="lg"
+            fullWidth
+            disabled={!amountValid}
+            loading={submitting}
+            onClick={submit}
+          >
             {sheet === "withdraw" ? "ثبت درخواست برداشت" : "ادامه‌ی پرداخت"}
           </Button>
         }
@@ -159,7 +229,10 @@ export function WalletView({
         <AmountInput
           label="مبلغ (تومان)"
           value={amount}
-          onValueChange={setAmount}
+          onValueChange={(v) => {
+            setAmount(v);
+            setFormError(null);
+          }}
           unit="تومان"
           chips={[
             { label: "۵٬۰۰۰٬۰۰۰", value: "5000000" },
@@ -168,11 +241,11 @@ export function WalletView({
           max={sheet === "withdraw" ? withdrawMaxToman : undefined}
           min={50000}
         />
+        {formError && <p className="mt-3 text-caption text-debit">{formError}</p>}
         <p className="mt-3 text-caption text-ink-muted">
           {sheet === "withdraw"
-            ? "برداشت فقط به حساب بانکی تأییدشده‌ی شما انجام می‌شود."
-            : "پس از پرداخت موفق، موجودی شما از دفتر تراکنش به‌روزرسانی می‌شود."}{" "}
-          این یک نمونه است و پرداخت واقعی انجام نمی‌شود.
+            ? "برداشت فقط به حساب بانکی تأییدشده‌ی شما انجام می‌شود و در این مرحله فقط HOLD می‌شود."
+            : "در sandbox، پرداخت پس از تأیید شبیه‌سازی‌شده از دفتر تراکنش به کیف پول اضافه می‌شود."}
         </p>
       </BottomSheet>
     </div>
