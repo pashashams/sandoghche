@@ -99,7 +99,7 @@ export function KycView({ kyc }: { kyc: KycStatus }) {
           )
         }
       >
-        {verified ? "ارتقاء به سطح ۲" : "ادامه‌ی احراز هویت"}
+        {verified ? "ارتقاء به سطح ۲" : "تکمیل احراز هویت"}
       </Button>
 
       <TrustNote>

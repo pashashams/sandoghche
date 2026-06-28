@@ -62,6 +62,65 @@ export interface PriceQuote {
   ttlSeconds: number;
 }
 
+// ─── Quote / pre-invoice (price engine §003, Phase 6A) ───────────────────────
+//
+// A `Quote` is a backend-locked BUY pre-invoice («پیش‌فاکتور»): a deterministic,
+// short-lived snapshot of price + fee + quantity. It is DISTINCT from the
+// display-only `PriceQuote` (no expiry, rough market info) and from the
+// settlement-grade `PriceSnapshot` (immutable, consumed by an order at
+// settlement). In Phase 6A a quote NEVER becomes an order — `canContinue` is
+// always false; ordering/payment is a later phase.
+
+export type QuoteRequestKind = "FIAT" | "ASSET";
+export type QuoteStatus = "ACTIVE" | "EXPIRED" | "CANCELLED" | "USED";
+
+export interface Quote {
+  quoteId: string;
+  status: QuoteStatus;
+  assetCode: AssetCode;
+  side: PriceSide;
+  requestedKind: QuoteRequestKind;
+  /** What the customer entered: rial (FIAT) or µg (ASSET). The other is 0. */
+  requestedFiatRial: RialAmount;
+  requestedAssetBase: AssetBaseAmount;
+  /** Locked directional BUY unit price (rial per gram). */
+  pricePerGramRial: RialAmount;
+  /** Total rial the customer would pay. */
+  grossFiatRial: RialAmount;
+  feeRial: RialAmount;
+  /** Rial actually converted to gold (gross − fee for FIAT). */
+  netFiatRial: RialAmount;
+  /** Locked gold quantity in base unit (µg). */
+  assetBase: AssetBaseAmount;
+  baseUnit: string;
+  baseUnitScale: number;
+  asOf: IsoDateTime | null;
+  validUntil: IsoDateTime | null;
+  ttlSeconds: number;
+  /** Server-computed seconds remaining at issue time (UI runs its own countdown). */
+  expiresInSeconds: number;
+  /** Tamper-evident provenance stamp. */
+  quoteFingerprint: string;
+  // Readiness (data, not error-gating: a preview is always allowed).
+  kycStatus: KycStatusValue;
+  kycRequired: boolean;
+  walletSpendableRial: RialAmount;
+  walletSufficient: boolean;
+  /** Always false in Phase 6A — placing an order is a later phase. */
+  canContinue: boolean;
+  idempotentReplay: boolean;
+}
+
+/** Input for creating a BUY quote (Browser → BFF). */
+export interface CreateBuyQuoteInput {
+  assetCode?: AssetCode;
+  requestedKind: QuoteRequestKind;
+  /** Integer amount: rial when FIAT, µg when ASSET. Never a float. */
+  amount: number;
+  /** Optional: a repeat with the same key returns the same active quote. */
+  idempotencyKey?: string;
+}
+
 // ─── KYC ─────────────────────────────────────────────────────────────────────
 
 export type KycStatusValue =

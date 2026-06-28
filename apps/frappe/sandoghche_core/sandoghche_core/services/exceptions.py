@@ -48,3 +48,14 @@ class PermissionScopeError(IdentityError):
 
 class ProviderError(IdentityError):
     """A mock/sandbox provider rejected the request (KYC / bank verification)."""
+
+
+# ── Price engine / quote lock (P6A) ──────────────────────────────────────────
+
+
+class QuoteError(IdentityError):
+    """A quote could not be created or read. Carries a canonical Foundation G code
+    (e.g. UPSTREAM_UNAVAILABLE for a stale/missing price, AMOUNT_OUT_OF_RANGE,
+    ASSET_NOT_TRADABLE, PRICE_SNAPSHOT_EXPIRED) so the API/BFF map it to Persian.
+    NEVER raised for KYC/wallet readiness — a preview is allowed; readiness is
+    surfaced as data, not an error."""

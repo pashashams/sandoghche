@@ -1,16 +1,21 @@
-import { NextResponse } from "next/server";
-import { ok } from "@/lib/bff/envelope";
-import { mockAssetBalance, mockWallet } from "@/lib/mock";
+import { getAppDataBackend } from "@/lib/bff/appDataBackend";
+import { handle, jsonOk, requireSession } from "@/lib/bff/routeHelpers";
 
 /**
- * BFF: GET /api/wallet/balance → derived balances (docs 006 §6 Wallet).
- * P3 returns mock data in the canonical envelope. P4+ proxies to Frappe
- * `wallet.get_balances` server-side. Balances are always derived (I-2).
+ * GET /api/wallet/balance → Rial wallet bundle (derived balance + recent
+ * deposits/withdrawals; docs 006 §6 Wallet). Session-gated; reads through the
+ * app-data backend. Balances are always DERIVED (I-2) — never a stored value.
  */
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json(
-    ok({ wallet: mockWallet, assets: [mockAssetBalance] }),
-  );
+  return handle(async () => {
+    const res = await requireSession();
+    if ("response" in res) return res.response;
+    const appData = await getAppDataBackend();
+    const data = await appData.getWallet(res.session.customer, {
+      verified: res.session.kycStatus === "VERIFIED",
+    });
+    return jsonOk(data);
+  });
 }

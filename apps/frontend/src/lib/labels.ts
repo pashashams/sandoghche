@@ -8,6 +8,7 @@ import type {
   EntryType,
   KycStatusValue,
   PaymentStatus,
+  QuoteStatus,
   TradeOrderStatus,
   TransactionFilter,
   TransactionStatus,
@@ -41,6 +42,14 @@ export const withdrawalStatusFa: Record<WithdrawalStatus, string> = {
   REJECTED: "ردشده",
   FAILED: "ناموفق",
   REVERSED: "برگشت‌خورده",
+};
+
+/** Sandoghche Quote (BUY pre-invoice) status → Persian (Phase 6A). */
+export const quoteStatusFa: Record<QuoteStatus, string> = {
+  ACTIVE: "معتبر",
+  EXPIRED: "منقضی‌شده",
+  CANCELLED: "لغوشده",
+  USED: "استفاده‌شده",
 };
 
 export const kycStatusFa: Record<KycStatusValue, string> = {

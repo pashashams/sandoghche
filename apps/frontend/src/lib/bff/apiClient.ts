@@ -64,3 +64,18 @@ export async function bffPost<T>(
   });
   return unwrap<T>((await res.json()) as ApiEnvelope<T>);
 }
+
+/** DELETE a BFF resource, attaching the CSRF token (mutation). */
+export async function bffDelete<T>(path: string, init?: RequestInit): Promise<T> {
+  const csrf = readCsrfToken();
+  const res = await fetch(path, {
+    method: "DELETE",
+    ...init,
+    headers: {
+      Accept: "application/json",
+      ...(csrf ? { "X-CSRF-Token": csrf } : {}),
+      ...init?.headers,
+    },
+  });
+  return unwrap<T>((await res.json()) as ApiEnvelope<T>);
+}

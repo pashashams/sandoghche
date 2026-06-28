@@ -53,8 +53,9 @@ export function SecurityPanel() {
         <EmptyState
           icon={<IconShield size={30} />}
           title="برای مدیریت دستگاه‌ها وارد شوید"
+          description="پس از ورود می‌توانید دستگاه‌های فعال حساب خود را ببینید و در صورت نیاز از حساب خارجشان کنید."
           ctaHref="/app/login"
-          ctaLabel="ورود به حساب"
+          ctaLabel="ورود به صندوقچه"
         />
       </div>
     );
@@ -117,10 +118,16 @@ export function SecurityPanel() {
 
       <section>
         <SectionTitle className="mb-2">دستگاه‌های فعال</SectionTitle>
-        <Card padded={false}>
-          {sessions.length === 0 ? (
-            <p className="px-4 py-6 text-center text-caption text-ink-muted">دستگاهی ثبت نشده است.</p>
-          ) : (
+        {sessions.length === 0 ? (
+          <EmptyState
+            icon={<IconShield size={30} />}
+            title="هنوز دستگاه فعالی ثبت نشده است"
+            description="با ورود از هر دستگاه، نشست آن همین‌جا نمایش داده می‌شود تا بتوانید آن را مدیریت کنید."
+            ctaHref="/app/home"
+            ctaLabel="رفتن به داشبورد"
+          />
+        ) : (
+          <Card padded={false}>
             <ul className="divide-y divide-border">
               {sessions.map((s) => (
                 <li key={s.name} className="flex items-center justify-between gap-2 px-4 py-3">
@@ -145,8 +152,8 @@ export function SecurityPanel() {
                 </li>
               ))}
             </ul>
-          )}
-        </Card>
+          </Card>
+        )}
       </section>
 
       <Button

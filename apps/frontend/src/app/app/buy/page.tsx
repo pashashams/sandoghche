@@ -1,19 +1,16 @@
 import { SubHeader } from "@/components/layout/Headers";
-import { TradeFlow } from "@/components/trade/TradeFlow";
-import { mockAsset, mockAssetBalance, mockPriceQuote, mockWallet } from "@/lib/mock";
+import { BuyPanel } from "@/components/buy/BuyPanel";
 
-/** Buy flow (docs 002 §7 `/app/buy`). Mock preview→confirm; no real settlement. */
+/**
+ * Buy gold (docs 002 §7 `/app/buy`). Phase 6A: a real backend-locked quote
+ * preview (price engine + quote lock). No order/payment/ledger effect — placing
+ * an order is a later phase.
+ */
 export default function BuyPage() {
   return (
     <div>
-      <SubHeader title="خرید طلا" subtitle={mockAsset.nameFa} />
-      <TradeFlow
-        mode="buy"
-        asset={mockAsset}
-        price={mockPriceQuote}
-        spendableRial={mockWallet.spendableRial}
-        spendableGoldBase={mockAssetBalance.spendableBase}
-      />
+      <SubHeader title="خرید طلا" subtitle="طلای ۱۸ عیار آب‌شده" />
+      <BuyPanel />
     </div>
   );
 }

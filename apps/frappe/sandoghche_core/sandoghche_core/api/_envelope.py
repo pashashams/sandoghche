@@ -22,6 +22,13 @@ FOUNDATION_ERROR_FA = {
     "VALIDATION_ERROR": "اطلاعات ورودی نامعتبر است.",
     "INTERNAL_ERROR": "خطای غیرمنتظره‌ای رخ داد.",
     "FORBIDDEN": "به این منبع دسترسی ندارید.",
+    # Price engine / quote lock (P6A) — canonical Foundation G codes.
+    "AMOUNT_OUT_OF_RANGE": "مبلغ یا مقدار سفارش خارج از محدوده‌ی مجاز است.",
+    "ASSET_NOT_TRADABLE": "خرید این دارایی در حال حاضر مقدور نیست.",
+    "PRICE_SNAPSHOT_EXPIRED": "قیمت منقضی شده؛ لطفاً دوباره استعلام بگیرید.",
+    "UPSTREAM_UNAVAILABLE": "قیمت لحظه‌ای در دسترس نیست؛ کمی بعد دوباره تلاش کنید.",
+    "INSUFFICIENT_FIAT_BALANCE": "موجودی ریالی شما کافی نیست.",
+    "INSUFFICIENT_ASSET_BALANCE": "موجودی طلای شما کافی نیست.",
 }
 
 ERROR_FA = {**FOUNDATION_ERROR_FA, **IDENTITY_ERROR_FA}

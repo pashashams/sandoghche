@@ -11,6 +11,7 @@
   "trading_halted",
   "price_tick_ttl_seconds",
   "price_snapshot_ttl_seconds",
+  "quote_ttl_seconds",
   "max_daily_trade_rial"
  ],
  "fields": [
@@ -48,6 +49,13 @@
    "fieldtype": "Int",
    "label": "Price Snapshot Ttl Seconds",
    "default": "30"
+  },
+  {
+   "fieldname": "quote_ttl_seconds",
+   "fieldtype": "Int",
+   "label": "Quote Ttl Seconds",
+   "default": "90",
+   "description": "Phase 6A: lifetime of a Sandoghche Quote (customer BUY pre-invoice)."
   },
   {
    "fieldname": "max_daily_trade_rial",

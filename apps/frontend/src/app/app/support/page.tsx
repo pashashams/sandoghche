@@ -43,9 +43,12 @@ export default function SupportPage() {
           </Card>
         </section>
 
-        <ToastButton variant="gold" size="lg" fullWidth message="تیکت پشتیبانی ثبت شد (نمونه)" tone="success">
-          ثبت تیکت پشتیبانی
-        </ToastButton>
+        <div className="space-y-2">
+          <p className="text-caption text-ink-muted">پاسخ پرسش خود را پیدا نکردید؟ تیکت ثبت کنید تا تیم پشتیبانی پیگیری کند.</p>
+          <ToastButton variant="gold" size="lg" fullWidth message="تیکت پشتیبانی ثبت شد (نمونه)" tone="success">
+            ثبت تیکت پشتیبانی
+          </ToastButton>
+        </div>
 
         <TrustNote>تیم پشتیبانی در ساعات کاری پاسخگوی شماست. این صفحه نمونه است و تیکت واقعی ثبت نمی‌شود.</TrustNote>
       </div>

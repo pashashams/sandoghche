@@ -8,9 +8,10 @@ import { AmountInput } from "@/components/ui/Input";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Money } from "@/components/ui/Money";
 import { SectionTitle, TrustNote } from "@/components/ui/Layout";
+import { EmptyState } from "@/components/ui/States";
 import { RialWalletCard } from "@/components/dashboard/BalancesCards";
 import { useToast } from "@/components/ui/Toast";
-import { IconArrowDown, IconArrowUp } from "@/components/ui/icons";
+import { IconArrowDown, IconArrowUp, IconWallet } from "@/components/ui/icons";
 import { formatDateFa } from "@/lib/format";
 import {
   paymentStatusFa,
@@ -52,10 +53,33 @@ export function WalletView({
   };
 
   const withdrawMaxToman = Math.floor(wallet.spendableRial / 10);
+  const isUnfunded = wallet.derivedRial === 0;
 
   return (
     <div className="space-y-4 px-4 py-4">
       <RialWalletCard wallet={wallet} />
+
+      {isUnfunded && (
+        <Card className="flex flex-col items-center gap-3 border-dashed border-border-strong bg-surface-sunken px-5 py-6 text-center">
+          <span className="text-gold-600">
+            <IconWallet size={28} />
+          </span>
+          <div>
+            <p className="text-body font-semibold text-ink">کیف پول شما خالی است</p>
+            <p className="mt-1 text-caption text-ink-muted">
+              برای شروع خرید، ابتدا کیف پول را شارژ کنید.
+            </p>
+          </div>
+          <Button
+            variant="gold"
+            size="md"
+            leftIcon={<IconArrowDown size={18} />}
+            onClick={() => setSheet("deposit")}
+          >
+            شارژ کیف پول
+          </Button>
+        </Card>
+      )}
 
       <div className="grid grid-cols-2 gap-3">
         <Button variant="gold" size="lg" leftIcon={<IconArrowDown size={20} />} onClick={() => setSheet("deposit")}>
@@ -69,7 +93,11 @@ export function WalletView({
       <section>
         <SectionTitle className="mb-2">واریزهای اخیر</SectionTitle>
         {deposits.length === 0 ? (
-          <p className="text-caption text-ink-muted">واریزی ثبت نشده است.</p>
+          <EmptyState
+            icon={<IconArrowDown size={26} />}
+            title="هنوز واریزی ندارید"
+            description="با شارژ کیف پول، اولین واریز شما اینجا ثبت می‌شود."
+          />
         ) : (
           <Card padded={false}>
             <ul className="divide-y divide-border">
@@ -92,7 +120,11 @@ export function WalletView({
       <section>
         <SectionTitle className="mb-2">برداشت‌ها</SectionTitle>
         {withdrawals.length === 0 ? (
-          <p className="text-caption text-ink-muted">برداشتی ثبت نشده است.</p>
+          <EmptyState
+            icon={<IconArrowUp size={26} />}
+            title="هنوز برداشتی ندارید"
+            description="پس از شارژ کیف پول می‌توانید به حساب بانکی تأییدشده برداشت کنید."
+          />
         ) : (
           <Card padded={false}>
             <ul className="divide-y divide-border">

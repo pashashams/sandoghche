@@ -71,7 +71,16 @@ export function TransactionsView({
       </div>
 
       <div className="px-4 py-2">
-        {filtered.length === 0 ? (
+        {items.length === 0 ? (
+          <EmptyState
+            icon={<IconList size={28} />}
+            title="هنوز تراکنشی ندارید"
+            description="با اولین خرید طلا، دفتر تراکنش شما اینجا شکل می‌گیرد."
+            ctaHref="/app/buy"
+            ctaLabel="شروع خرید"
+            className="mt-6"
+          />
+        ) : filtered.length === 0 ? (
           <EmptyState
             icon={<IconList size={28} />}
             title="موردی یافت نشد"

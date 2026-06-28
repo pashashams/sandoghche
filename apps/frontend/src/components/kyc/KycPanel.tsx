@@ -137,9 +137,9 @@ export function KycPanel() {
         </Card>
       ) : (
         <Card>
-          <p className="text-body font-semibold text-ink">اطلاعات هویتی</p>
+          <p className="text-body font-semibold text-ink">تکمیل احراز هویت</p>
           <p className="mt-1 text-caption text-ink-muted">
-            کد ملی شما با شماره موبایل از طریق استعلام رسمی (شاهکار) تطبیق داده می‌شود.
+            برای عملیات مالی، احراز هویت لازم است. کد ملی شما با شماره موبایل از طریق استعلام رسمی (شاهکار) تطبیق داده می‌شود.
           </p>
           <div className="mt-3 space-y-3">
             <Input
